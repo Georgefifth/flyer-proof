@@ -1,0 +1,12 @@
+:root {
+  --font-display: "Archivo Variable", sans-serif;
+  --font-body: "DM Sans Variable", sans-serif;
+  --text-primary: #17241f;
+  --accent-primary: #126446;
+  --text-muted: #526159;
+  --border-subtle: #dce2dd;
+  --bg-surface: #fff;
+  --bg-canvas: #f6f7f4;
+  --yellow: #ffda45;
+  --radius-md: 16px;
+}

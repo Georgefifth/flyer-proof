@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Flyer Proof · Check your event caption</title>
+  </head>
+  <body>
+    <header>
+      <div class="brand"><i data-lucide="scan-line"></i>Flyer Proof</div>
+      <button id="reset"><i data-lucide="rotate-ccw"></i>Reset example</button>
+    </header>
+    <main>
+      <h1>Check your event caption</h1>
+      <p>Find details missing from your caption or different from the flyer.</p>
+      <div class="desk">
+        <section>
+          <div class="row">
+            <h2>Flyer <span id="sample">Example</span></h2>
+            <button id="upload"><i data-lucide="upload"></i>Upload flyer</button
+            ><input type="file" accept="image/jpeg,image/png" hidden />
+          </div>
+          <div class="mat">
+            <article id="poster" aria-label="Example flyer">
+              <div class="print">
+                Community workshop <i data-lucide="wrench"></i>
+              </div>
+              <div class="art">
+                <strong>Bike<br />Repair</strong><i data-lucide="bike"></i>
+              </div>
+              <div class="print"><b>March 14</b><b>2–4 PM</b></div>
+              <div class="venue">Cedar Hall · Room 204</div>
+              <div class="contact">Access requests: access@example.org</div>
+            </article>
+            <img
+              id="preview"
+              hidden
+              alt="Uploaded flyer. Review the extracted text below."
+            />
+          </div>
+          <div id="notice" role="status"></div>
+          <details>
+            <summary>Review flyer text</summary>
+            <label for="source"
+              >Check the text against the image before applying changes.</label
+            ><textarea id="source" rows="7"></textarea>
+          </details>
+        </section>
+        <section>
+          <div class="row">
+            <h2>Caption</h2>
+            <button id="undo" disabled><i data-lucide="undo-2"></i>Undo</button>
+          </div>
+          <textarea
+            id="caption"
+            rows="6"
+            aria-label="Caption"
+            placeholder="Paste your event caption here…"
+            maxlength="12000"
+          ></textarea>
+          <div class="row actions">
+            <button id="copy"><i data-lucide="copy"></i>Copy caption</button
+            ><button id="check">
+              <i data-lucide="scan-text"></i>Check caption
+            </button>
+          </div>
+          <div id="results" tabindex="-1" aria-live="polite"></div>
+          <div class="hint" id="hint">
+            <i data-lucide="info"></i>
+            <div>
+              Checks room numbers, emails, dates, times and links. Verify other
+              details by hand.
+            </div>
+          </div>
+        </section>
+      </div>
+      <footer>
+        <i data-lucide="lock-keyhole"></i>Images stay in your browser. English
+        PNG or JPG, up to 10 MB.
+      </footer>
+    </main>
+    <script type="module" src="/main.js"></script>
+  </body>
+</html>
