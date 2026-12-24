@@ -44,10 +44,18 @@ function clearCopyStatus() {
   clearTimeout(copyTimer);
   get("copy").lastChild.textContent = "Copy caption";
 }
+function checkLength() {
+  if (caption.value.length <= 12000 && source.value.length <= 12000)
+    return true;
+  results.textContent =
+    "Your text is intact. Shorten each field to 12,000 characters or fewer before checking.";
+  return false;
+}
 function clear() {
   clearCopyStatus();
   history.length = 0;
   results.replaceChildren();
+  checkLength();
   get("undo").disabled = true;
   get("hint").hidden = false;
   get("copy").disabled = !caption.value.trim();
@@ -75,6 +83,10 @@ function review() {
   clearCopyStatus();
   results.replaceChildren();
   get("undo").disabled = !history.length;
+  if (!checkLength()) {
+    results.focus();
+    return;
+  }
   const { findings, count } = compare(source.value, caption.value);
   let heading = count
     ? "No differences in the flyer details checked"
