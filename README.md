@@ -4,7 +4,7 @@ Check a campus event caption against the flyer before posting. Someone reading o
 
 ## Try the example
 
-Choose **Check caption**. Compare the room with the yellow poster. Apply the room change, try Undo, then restore the missing email. Copy the result into your editor and verify the event details with the organizer.
+Choose **Check caption**. Compare the room with the yellow poster. Apply the room change, try Undo, apply the room change again, then add the missing email. Copy the result into your editor and verify the event details with the organizer.
 
 ## Try a new image
 
