@@ -38,7 +38,14 @@ const caption = get("caption"),
   file = document.querySelector("input");
 const history = [];
 let exampleCaption;
+let copyTimer;
+let lastCheck;
+function clearCopyStatus() {
+  clearTimeout(copyTimer);
+  get("copy").lastChild.textContent = "Copy caption";
+}
 function clear() {
+  clearCopyStatus();
   history.length = 0;
   results.replaceChildren();
   get("undo").disabled = true;
@@ -65,6 +72,7 @@ function element(tag, text) {
   return node;
 }
 function review() {
+  clearCopyStatus();
   results.replaceChildren();
   get("undo").disabled = !history.length;
   const { findings, count } = compare(source.value, caption.value);
@@ -112,7 +120,19 @@ function review() {
             ? "Use " + (item.field === "room" ? item.fact : item.field)
             : "Add " + item.field,
         );
-        button.onclick = () => {
+        button.onclick = (event) => {
+          // Layout can scroll a correction under the pointer during a double click.
+          if (
+            event.detail &&
+            lastCheck &&
+            event.timeStamp - lastCheck.timeStamp < 500 &&
+            Math.hypot(
+              event.clientX - lastCheck.clientX,
+              event.clientY - lastCheck.clientY,
+            ) < 8
+          )
+            return;
+          if (event.detail > 1) return;
           history.push(caption.value);
           caption.value = item.updated;
           review();
@@ -124,7 +144,10 @@ function review() {
   results.focus({ preventScroll: true });
   results.scrollIntoView({ block: "nearest" });
 }
-get("check").onclick = review;
+get("check").onclick = (event) => {
+  lastCheck = event.detail ? event : null;
+  review();
+};
 get("reset").onclick = reset;
 caption.oninput = source.oninput = clear;
 get("undo").onclick = () => {
@@ -133,9 +156,12 @@ get("undo").onclick = () => {
 };
 get("copy").onclick = async () => {
   try {
-    await navigator.clipboard.writeText(caption.value);
+    const copied = caption.value;
+    clearCopyStatus();
+    await navigator.clipboard.writeText(copied);
+    if (caption.value !== copied) return;
     get("copy").lastChild.textContent = "Copied";
-    setTimeout(
+    copyTimer = setTimeout(
       () => (get("copy").lastChild.textContent = "Copy caption"),
       1600,
     );
